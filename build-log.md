@@ -472,6 +472,6 @@ The frontend milestone will connect a Solana wallet, display the signer registry
 
 ---
 
-*Document note: This log records the implementation and decisions established during the Phase I development conversation.  *
+*Document note: This log records the implementation and decisions established during the Phase I development conversation. Before publishing it as formal project documentation, compare it with the current checked-out source files and preserve the actual build/test terminal output.*
 '''
  
