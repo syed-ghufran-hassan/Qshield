@@ -1,0 +1,138 @@
+.app {
+  min-height: 100vh;
+  padding: 32px 6%;
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #263247;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 34px;
+  color: #a78bfa;
+}
+
+.brand p {
+  margin-top: 8px;
+  color: #94a3b8;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.card {
+  padding: 26px;
+  background: #151f32;
+  border: 1px solid #293750;
+  border-radius: 14px;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  color: #c4b5fd;
+}
+
+.card p {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.address {
+  padding: 12px;
+  background: #0b1120;
+  border-radius: 8px;
+  color: #93c5fd;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.network {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #123b32;
+  color: #4ade80;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Register Signer */
+
+.card label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  margin-bottom: 14px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.card input:focus {
+  outline: 2px solid #38bdf8;
+}
+
+.card button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
