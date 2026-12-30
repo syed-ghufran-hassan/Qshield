@@ -8,8 +8,11 @@ The project combines **Solana, Rust, Anchor, Python, and Qiskit** to explore sig
 
 The long-term objective is to investigate how classical and post-quantum cryptography can work together in blockchain applications.
 
-> **Current status:** Phase I — Solana/Rust/Anchor foundation completed.
-> **Next milestone:** Phase 1.5 — React frontend development.
+> **Current status:** Phase I completed. Phase 1.5 frontend development in progress.
+>
+> **Deployment:** Successfully deployed to Solana Devnet.
+>
+> **Frontend:** React + Vite with successful Solflare wallet connection and on-chain signer registration.
 
 ---
 
@@ -27,45 +30,42 @@ The long-term objective is to investigate how classical and post-quantum cryptog
 
 ## 🏗️ Technology Stack
 
-| Technology   | Purpose                                    |
-| ------------ | ------------------------------------------ |
-| Solana       | Blockchain infrastructure                  |
-| Rust         | On-chain program development               |
-| Anchor       | Solana program framework                   |
-| TypeScript   | Integration testing and client interaction |
-| React + Vite | Planned frontend                           |
-| Python       | Planned cryptographic backend              |
-| Qiskit       | Planned quantum computing experiments      |
-| ML-DSA       | Planned post-quantum signature research    |
-| SLH-DSA      | Planned hash-based signature research      |
+| Technology | Purpose | Status |
+|---|---|---|
+| Solana | Blockchain infrastructure | Implemented |
+| Rust | On-chain program development | Implemented |
+| Anchor | Solana program framework | Implemented |
+| TypeScript | Integration testing and client interaction | Implemented |
+| React + Vite | Frontend dashboard | In progress |
+| Solflare | Solana wallet integration | Connected |
+| Python | Cryptographic backend | Planned |
+| Qiskit | Quantum computing experiments | Planned |
+| ML-DSA | Post-quantum signature research | Planned |
+| SLH-DSA | Hash-based signature research | Planned |
 
 ---
 
-## 📌 Current Implementation — Phase I
+## 📌 Phase I — Solana + Rust + Anchor
 
-Phase I establishes the Solana smart contract foundation.
+Phase I established the Solana program foundation.
 
 ### Implemented Features
 
 **1. Signer Registration**
-
 - Register an authorized signer.
 - Create a deterministic signer registry PDA.
 - Associate the registry with an authority.
 
 **2. Signer Rotation**
-
 - Replace the currently registered signer.
 - Track the number of successful rotations.
 - Allow the authority to update signer information.
 
 **3. Signer Revocation**
-
 - Deactivate the signer registry.
 - Prevent transaction recording while the registry is inactive.
 
 **4. Transaction Recording**
-
 - Record a unique transaction identifier.
 - Store a 32-byte payload hash.
 - Associate each record with its signer and authority.
@@ -74,14 +74,12 @@ Phase I establishes the Solana smart contract foundation.
 **5. Program Derived Addresses (PDAs)**
 
 QShield uses deterministic Solana addresses for:
-
 - Signer registries.
 - Transaction records.
 
 ### Security Checks
 
-The program currently validates:
-
+The program validates:
 - Authorized signer access.
 - Active registry status.
 - Non-zero signer public keys.
@@ -91,22 +89,89 @@ The program currently validates:
 
 ---
 
-## 🧪 Testing
+## 🧪 Phase I Testing
 
 Phase I includes eight TypeScript integration tests.
 
-| # | Test                                      | Status   |
-| - | ----------------------------------------- | -------- |
-| 1 | Register signer                           | ✅ Passed |
-| 2 | Rotate signer                             | ✅ Passed |
-| 3 | Revoke signer                             | ✅ Passed |
-| 4 | Record transaction                        | ✅ Passed |
-| 5 | Reject unauthorized signer                | ✅ Passed |
-| 6 | Reject duplicate transaction              | ✅ Passed |
-| 7 | Reject revoked signer                     | ✅ Passed |
+| # | Test | Status |
+|---|---|---|
+| 1 | Register signer | ✅ Passed |
+| 2 | Rotate signer | ✅ Passed |
+| 3 | Revoke signer | ✅ Passed |
+| 4 | Record transaction | ✅ Passed |
+| 5 | Reject unauthorized signer | ✅ Passed |
+| 6 | Reject duplicate transaction | ✅ Passed |
+| 7 | Reject revoked signer | ✅ Passed |
 | 8 | Test registry reactivation after rotation | ✅ Passed |
 
 **Result: 8 integration tests passed.**
+
+These tests provide a baseline for the implemented program logic; they are not a complete security audit.
+
+---
+
+## 🚀 Solana Devnet Deployment
+
+QShield has been successfully deployed to Solana Devnet.
+
+| Property | Value |
+|---|---|
+| Program Name | QShield |
+| Program ID | `2QusvcEf1ij8kN1DZRMHmkRahSK1QaBjTLFtiJ5mXk3b` |
+| Network | Solana Devnet |
+| Framework | Anchor |
+| Language | Rust |
+| Deployment Status | ✅ Successful |
+| Upgrade Authority | Retained |
+
+**View the deployed program:**
+
+[QShield on Solana Explorer](https://explorer.solana.com/address/2QusvcEf1ij8kN1DZRMHmkRahSK1QaBjTLFtiJ5mXk3b?cluster=devnet)
+
+---
+
+## 🖥️ Phase 1.5 — React Frontend
+
+The frontend connects the QShield Solana program to a user-facing dashboard.
+
+### Implemented So Far
+
+- React + Vite + TypeScript setup.
+- Solana wallet adapter integration.
+- Solflare wallet connection.
+- Solana Devnet connection.
+- QShield IDL integration.
+- Signer registry PDA derivation.
+- On-chain registry account fetching.
+- Signer registration through the frontend.
+- Transaction confirmation and status display.
+
+### Successful Frontend Registration
+
+The first signer registry was successfully created through the frontend.
+
+| Property | Result |
+|---|---|
+| Wallet | Solflare |
+| Network | Solana Devnet |
+| Registry Status | Found |
+| Registry PDA | `5JseHqCZX6RJdp6zrkVWL8ot19sb5PnxPqVHqmDAhdxY` |
+| Authority | Connected Solflare wallet |
+| Current Signer | Connected Solflare wallet |
+| Active | Yes |
+| Rotation Count | 0 |
+
+This confirms that the frontend can connect to the deployed program, submit a wallet-signed registration transaction, and fetch the resulting on-chain registry.
+
+### Remaining Frontend Work
+
+- [ ] Implement signer rotation interface.
+- [ ] Implement signer revocation interface.
+- [ ] Implement transaction recording interface.
+- [ ] Display transaction records.
+- [ ] Add transaction history.
+- [ ] Improve dashboard status and error handling.
+- [ ] Test all frontend operations on Devnet.
 
 ---
 
@@ -130,6 +195,19 @@ qshield/
 │
 ├── tests/
 │   └── qshield.ts
+│
+├── frontend/
+│   ├── src/
+│   │   ├── idl/
+│   │   │   ├── qshield.json
+│   │   │   └── qshield.ts
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── main.tsx
+│   │   ├── index.css
+│   │   └── polyfills.ts
+│   ├── package.json
+│   └── vite.config.ts
 │
 ├── python/
 │   ├── qshield/
@@ -161,17 +239,17 @@ Install the following tools:
 - Anchor CLI
 - Node.js and npm
 
-The development environment used for Phase I:
+### Development Environment
 
-| Tool       | Version |
-| ---------- | ------- |
-| Rust       | 1.89.0  |
-| Solana CLI | 2.3.0   |
-| Anchor CLI | 1.1.2   |
-| Node.js    | 22.18.0 |
-| npm        | 11.6.2  |
+| Tool | Version |
+|---|---|
+| Rust | 1.89.0 |
+| Solana CLI | 2.3.0 |
+| Anchor CLI | 1.2.2 |
+| Node.js | 22.18.0 |
+| npm | 11.6.2 |
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/syed-ghufran-hassan/Qshield.git
@@ -179,25 +257,25 @@ git clone https://github.com/syed-ghufran-hassan/Qshield.git
 cd Qshield
 ```
 
-### 2. Install dependencies
+### 2. Install Root Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Build the Solana program
+### 3. Build the Solana Program
 
 ```bash
-anchor build
+anchor build --arch v3
 ```
 
-### 4. Run TypeScript checks
+### 4. Run TypeScript Checks
 
 ```bash
 npx tsc --noEmit
 ```
 
-### 5. Run integration tests
+### 5. Run Integration Tests
 
 ```bash
 anchor test
@@ -205,18 +283,34 @@ anchor test
 
 The Anchor test configuration uses Surfpool for the local development environment.
 
+### 6. Run the Frontend
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+Connect Solflare and switch to **Solana Devnet**.
+
 ---
 
 ## 🔑 Program Information
 
-| Property                    | Value                                          |
-| --------------------------- | ---------------------------------------------- |
-| Program Name                | QShield                                        |
-| Program ID                  | `2QusvcEf1ij8kN1DZRMHmkRahSK1QaBjTLFtiJ5mXk3b` |
-| Blockchain                  | Solana                                         |
-| Framework                   | Anchor                                         |
-| Language                    | Rust                                           |
-| Current Testing Environment | Local                                          |
+| Property | Value |
+|---|---|
+| Program Name | QShield |
+| Program ID | `2QusvcEf1ij8kN1DZRMHmkRahSK1QaBjTLFtiJ5mXk3b` |
+| Blockchain | Solana |
+| Framework | Anchor |
+| Language | Rust |
+| Deployment Network | Devnet |
+| Frontend | React + Vite |
+| Wallet | Solflare |
 
 ---
 
@@ -224,26 +318,31 @@ The Anchor test configuration uses Surfpool for the local development environmen
 
 ### Phase I — Solana + Rust + Anchor ✅
 
-- [x] Create integration tests.
 - [x] Create the Solana program.
 - [x] Implement signer registration.
 - [x] Implement signer rotation.
 - [x] Implement signer revocation.
 - [x] Implement transaction recording.
 - [x] Implement PDA-based account storage.
+- [x] Create integration tests.
 - [x] Pass all eight integration tests.
 - [x] Document Phase I implementation.
+- [x] Deploy program to Solana Devnet.
 
 ### Phase 1.5 — React Frontend 🚧
 
-- [ ] Integrate Phantom wallet.
-- [ ] Set up React + Vite + TypeScript.
-- [ ] Connect frontend to QShield program.
-- [ ] Build signer registration interface.
-- [ ] Build signer rotation interface.
-- [ ] Build signer revocation interface.
-- [ ] Build transaction recording interface.
-- [ ] Display on-chain registry and transaction information.
+- [x] Set up React + Vite + TypeScript.
+- [x] Integrate Solana wallet adapter.
+- [x] Connect Solflare wallet.
+- [x] Connect frontend to QShield Devnet program.
+- [x] Derive signer registry PDA.
+- [x] Fetch on-chain registry information.
+- [x] Implement signer registration.
+- [ ] Implement signer rotation interface.
+- [ ] Implement signer revocation interface.
+- [ ] Implement transaction recording interface.
+- [ ] Display transaction records and history.
+- [ ] Complete frontend Devnet testing.
 
 ### Phase II — Quantum Computing
 
@@ -287,7 +386,6 @@ The Anchor test configuration uses Surfpool for the local development environmen
 - [ ] Review the complete architecture.
 - [ ] Perform security testing.
 - [ ] Investigate on-chain PQC verification approaches.
-- [ ] Explore Solana Devnet deployment.
 - [ ] Document limitations and security assumptions.
 - [ ] Publish technical documentation.
 
@@ -295,15 +393,17 @@ The Anchor test configuration uses Surfpool for the local development environmen
 
 ## ⚠️ Important Security Disclaimer
 
-QShield is currently an educational and experimental research project.
+QShield is an educational and experimental research project.
 
 The current Solana program does not implement post-quantum transaction authentication.
 
 Solana's native transaction authorization continues to use Ed25519. QShield currently implements signer management and on-chain transaction commitments; it does not replace Solana's native signature verification.
 
+The current implementation should not be described as quantum-resistant authentication.
+
 Post-quantum signature integration and verification are planned research objectives, not completed features.
 
-The project is not intended for production financial applications.
+The project is not intended for production financial applications and has not undergone a complete independent security audit.
 
 ---
 
@@ -311,6 +411,7 @@ The project is not intended for production financial applications.
 
 - [Phase I Build Log](BUILD_LOG_PHASE_I.md)
 - [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [Solana Explorer — QShield Devnet](https://explorer.solana.com/address/2QusvcEf1ij8kN1DZRMHmkRahSK1QaBjTLFtiJ5mXk3b?cluster=devnet)
 
 More technical documentation will be added as development progresses.
 
