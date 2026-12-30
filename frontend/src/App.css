@@ -33,6 +33,7 @@
 }
 
 .card {
+  min-width: 0;
   padding: 26px;
   background: #151f32;
   border: 1px solid #293750;
@@ -43,6 +44,10 @@
   margin-top: 0;
   margin-bottom: 22px;
   color: #c4b5fd;
+}
+
+.card h3 {
+  color: #a5b4fc;
 }
 
 .card p {
@@ -64,6 +69,11 @@
   font-weight: 600;
 }
 
+.error {
+  color: #f87171;
+  font-weight: 600;
+}
+
 .network {
   display: inline-block;
   padding: 6px 12px;
@@ -73,18 +83,10 @@
   font-size: 13px;
 }
 
-@media (max-width: 700px) {
-  .header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
 }
-
-/* Register Signer */
 
 .card label {
   display: block;
@@ -117,6 +119,7 @@
   color: white;
   font-weight: 600;
   cursor: pointer;
+  margin-top: 8px;
 }
 
 .card button:hover:not(:disabled) {
@@ -128,11 +131,82 @@
   cursor: not-allowed;
 }
 
+.card button.danger-button {
+  background: #b91c1c;
+}
+
+.card button.danger-button:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.card button.secondary-button {
+  background: #475569;
+}
+
+.card button.secondary-button:hover:not(:disabled) {
+  background: #334155;
+}
+
 .card a {
   color: #38bdf8;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .card a:hover {
   text-decoration: underline;
+}
+
+.history-card {
+  grid-column: 1 / -1;
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.transaction-item {
+  min-width: 0;
+  padding: 18px;
+  background: #0b1120;
+  border: 1px solid #293750;
+  border-radius: 10px;
+}
+
+.transaction-item p {
+  font-size: 13px;
+}
+
+.transaction-item code {
+  display: block;
+  margin-top: 6px;
+  color: #93c5fd;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+@media (max-width: 700px) {
+  .app {
+    padding: 22px 5%;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .history-card {
+    grid-column: auto;
+  }
+
+  .history-list {
+    grid-template-columns: 1fr;
+  }
 }
